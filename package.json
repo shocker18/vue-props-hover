@@ -1,0 +1,60 @@
+{
+  "name": "vue-props-hover",
+  "displayName": "Vue Props Hover",
+  "description": "Hover over Vue 3 components to see their props — types, defaults & required status.",
+  "version": "0.0.1",
+  "publisher": "shocker18",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shocker18/vue-props-hover"
+  },
+  "homepage": "https://github.com/shocker18/vue-props-hover#readme",
+  "bugs": {
+    "url": "https://github.com/shocker18/vue-props-hover/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "props",
+    "hover",
+    "defineProps",
+    "typescript",
+    "components"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:vue"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "vue",
+        "extensions": [
+          ".vue"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@vue/compiler-sfc": "^3.4.0"
+  }
+}
