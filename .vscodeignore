@@ -1,7 +1,9 @@
 node_modules
 src
+out
 .vscode
 tsconfig.json
 *.map
 vitest.config.ts
 test
+build.mjs
