@@ -335,15 +335,39 @@ function parseRuntimeDefineProps(script: string): PropInfo[] {
 // ──────── Strategy 3: Options API ────────
 
 function parseOptionsApiProps(script: string): PropInfo[] {
-  // Match props: { ... } inside export default
-  const propsMatch = script.match(
-    /props\s*:\s*(\{[\s\S]*?\})\s*(?:,|\})/
-  );
-  if (!propsMatch) {
+  // Find "props:" and then extract the balanced { ... } block after it
+  const propsKeyword = script.match(/props\s*:\s*\{/);
+  if (!propsKeyword || propsKeyword.index === undefined) {
     return [];
   }
 
-  return parsePropsObject(propsMatch[1]);
+  // Start at the opening brace
+  const start = propsKeyword.index + propsKeyword[0].length - 1;
+  const block = extractBalancedBraces(script, start);
+  if (!block) {
+    return [];
+  }
+
+  return parsePropsObject(block);
+}
+
+/**
+ * Extracts a balanced { ... } block from a string, starting at the opening brace.
+ * Handles nested braces correctly.
+ */
+function extractBalancedBraces(str: string, start: number): string | null {
+  if (str[start] !== '{') return null;
+
+  let depth = 0;
+  for (let i = start; i < str.length; i++) {
+    if (str[i] === '{') depth++;
+    else if (str[i] === '}') depth--;
+
+    if (depth === 0) {
+      return str.slice(start, i + 1);
+    }
+  }
+  return null;
 }
 
 // ──────── Shared object parser ────────
